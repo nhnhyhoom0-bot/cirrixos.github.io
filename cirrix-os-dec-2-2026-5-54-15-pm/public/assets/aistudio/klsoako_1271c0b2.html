@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cirrix OS</title>
+<meta name="description" content="Cirrix OS: a light, purple Arch-based system with a polished i3 desktop and a one-command installer.">
+<style>
+  :root {
+    --bg: #0e0a22;
+    --bg-2: #15103a;
+    --card: rgba(255,255,255,.045);
+    --line: rgba(175,135,255,.22);
+    --text: #ece9fb;
+    --muted: #a9a3cc;
+    --accent: #af87ff;
+    --accent-2: #8b5cf6;
+    --glow: rgba(139,92,246,.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(900px 500px at 70% -10%, rgba(139,92,246,.28), transparent 60%),
+      radial-gradient(700px 500px at 0% 30%, rgba(99,102,241,.18), transparent 60%);
+    background-repeat: no-repeat;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .18em; font-size: 15px; }
+  .brand img { width: 30px; height: auto; }
+  .links { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
+  .links a:hover { color: var(--text); }
+
+  .hero { text-align: center; padding: 56px 0 40px; }
+  .hero img.logo { width: 190px; max-width: 52vw; height: auto; filter: drop-shadow(0 0 40px var(--glow)); }
+  .hero h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.1; margin-top: 18px; letter-spacing: -.01em; }
+  .hero h1 span { background: linear-gradient(90deg, #8ecbff, var(--accent) 60%, #c9b6ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.sub { max-width: 560px; margin: 16px auto 0; color: var(--muted); font-size: 17px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+  .btn { padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 15px; border: 1px solid var(--line); background: var(--card); transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: linear-gradient(135deg, var(--accent-2), var(--accent)); border-color: transparent; color: #14092e; box-shadow: 0 8px 30px var(--glow); }
+  .btn.off { opacity: .75; cursor: default; }
+  .btn.off:hover { transform: none; }
+  .badge { display: inline-block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; margin-left: 8px; border-radius: 99px; background: rgba(175,135,255,.18); color: var(--accent); }
+
+  .term { margin: 44px auto 0; max-width: 700px; border-radius: 14px; border: 1px solid var(--line); background: rgba(10,7,28,.85); text-align: left; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  .term .bar { display: flex; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+  .term .bar i { width: 11px; height: 11px; border-radius: 50%; background: #3b3366; display: block; }
+  .term pre { padding: 18px 20px; font: 14px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto; color: #d9d2ff; }
+  .term .k { color: var(--accent); }
+  .term .p { color: #7c6fb8; }
+
+  section { padding: 56px 0 8px; }
+  h2 { font-size: 26px; margin-bottom: 8px; }
+  .lead { color: var(--muted); max-width: 620px; margin-bottom: 26px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .card { padding: 22px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+  .card .ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(139,92,246,.4), rgba(175,135,255,.15)); font-size: 18px; margin-bottom: 12px; }
+  .card h3 { font-size: 17px; margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: 14.5px; }
+
+  .steps { counter-reset: s; display: grid; gap: 14px; }
+  .step { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+  .step::before { counter-increment: s; content: counter(s); flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #14092e; background: linear-gradient(135deg, var(--accent-2), var(--accent)); }
+  .step b { display: block; }
+  .step span { color: var(--muted); font-size: 14.5px; }
+  code { font: 13.5px ui-monospace, Menlo, Consolas, monospace; background: rgba(175,135,255,.14); padding: 2px 7px; border-radius: 6px; color: #d9ccff; }
+
+  .note { margin-top: 22px; padding: 14px 18px; border-radius: 12px; border: 1px dashed var(--line); color: var(--muted); font-size: 14px; }
+  footer { margin-top: 64px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  footer a:hover { color: var(--text); }
+  @media (max-width: 560px) { .links { display: none; } .hero { padding-top: 28px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand">CIRRIX</div>
+    <div class="links"><a href="#features">Features</a><a href="#install">Install</a><a href="https://github.com/FoFo975/CirrxOS">GitHub</a></div>
+  </nav>
+
+  <header class="hero">
+    <img class="logo" src="logo.png" alt="Cirrix logo">
+    <h1>A calm, <span>purple</span> Arch&nbsp;system.</h1>
+    <p class="sub">Cirrix is built on Arch Linux with a fast, polished i3 desktop, soft transparency and a simple installer. Light enough for old laptops.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/FoFo975/CirrxOS">View on GitHub</a>
+      <span class="btn off">Download ISO<span class="badge">soon</span></span>
+    </div>
+
+    <div class="term" aria-label="Terminal preview">
+      <div class="bar"><i></i><i></i><i></i></div>
+<pre><span class="p">$</span> fastfetch
+<span class="k">OS</span>: Cirrix x86_64
+<span class="k">WM</span>: i3
+<span class="k">Base</span>: Arch Linux
+<span class="k">Installer</span>: cirrix-install</pre>
+    </div>
+  </header>
+
+  <section id="features">
+    <h2>Why Cirrix</h2>
+    <p class="lead">A small set of choices, done carefully.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">⚡</div><h3>Light and fast</h3><p>i3 tiling desktop with a minimal bar. Runs well on modest hardware.</p></div>
+      <div class="card"><div class="ic">🎨</div><h3>Purple by design</h3><p>A consistent neon-purple look across the terminal, the bar and the installer.</p></div>
+      <div class="card"><div class="ic">🪟</div><h3>Soft transparency</h3><p>A subtle picom setup that adds depth without hurting frame rate.</p></div>
+      <div class="card"><div class="ic">🧩</div><h3>Arch underneath</h3><p>Rolling releases, pacman and the Arch repositories and wiki.</p></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <p class="lead">Boot the ISO, then run one command.</p>
+    <div class="steps">
+      <div class="step"><div><b>Boot the live ISO</b><span>Write it to a USB drive, or try it first in a virtual machine.</span></div></div>
+      <div class="step"><div><b>Run the installer</b><span>Open a terminal and type <code>cirrix-install</code>. It guides you through disk, user and network.</span></div></div>
+      <div class="step"><div><b>Reboot into Cirrix</b><span>Log in and the i3 desktop starts with the purple theme ready.</span></div></div>
+    </div>
+    <p class="note">Cirrix is an early project and the first ISO is not published yet. Always back up your data before installing on a real disk.</p>
+  </section>
+
+  <footer>
+    <div>Cirrix OS, an Arch Linux based system.</div>
+    <div><a href="https://github.com/FoFo975/CirrxOS">github.com/FoFo975/CirrxOS</a></div>
+  </footer>
+</div>
+</body>
+</html>

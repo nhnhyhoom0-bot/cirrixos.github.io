@@ -1,0 +1,8 @@
+{
+  "name": "Cirrix OS",
+  "description": "Cirrix OS: a light, purple Arch-based system with a polished i3 desktop and a one-command installer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
